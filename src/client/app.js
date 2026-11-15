@@ -2697,19 +2697,21 @@ async function summonKame() {
   later(9900, finish);
 }
 /* ───────── The Shield of the Emperor ─────────
- * Typing "shield" (or "aegis") summons Darth Rex'Aegis, the Shield of the Emperor. The scene is set in the throne room. The Emperor sits on his throne,
- * enemy fire streaks in from every side, and Darth Rex'Aegis drops from above and lands in
- * front of the throne. His golden eyes ignite and a great knight's shield of translucent blue
- * light forms before him, crowned, covering the throne. The barrage breaks on it: every hit
- * flares a facet, ripples and throws sparks, and the bolt glances away. Then a vast beam slams
- * into the shield; the facets there glow red-hot and crack. He answers: the shield bursts
+ * Typing "shield" (or "aegis") summons Darth Rex'Aegis, the Shield of the Emperor. The scene
+ * is set in the throne room. The Emperor sits on his throne, blue Jedi fire streaks in from
+ * every side, and Darth Rex'Aegis drops from above and lands in front of the throne. His
+ * golden eyes ignite and a great Roman box shield of translucent red light forms before him,
+ * covering the throne: a curved scutum with a rim, rivets, a central boss, wings and
+ * thunderbolts. The barrage breaks on it: every hit flares a shard of the glass, ripples and
+ * throws sparks, and the bolt glances off. Then a vast beam slams into the shield; the shards
+ * there glow white-hot and crack. He answers: the shield bursts
  * outward into shards, and the beam is cut. In the calm the Dark Honor Guard ignite their sabers on
  * either side, the sigil lights beneath him, and his name and title appear.
  * Everything is laid out on a 1600×900 stage (scaled to fit like the Voice's temple);
  * bolts use the Web Animations API, sparks a canvas on the stage. */
 const SHIELD_WORD = "shield";
 const aegis = { running: false, timers: [], built: false, hexes: [], frame: 0, sparks: [], anims: [] };
-const AEGIS = { cx: 800, cy: 470, hex: 34, path: "M400 86Q800 26 1200 86V420C1200 650 1050 810 800 892C550 810 400 650 400 420Z", fig: { left: 622, top: 300, h: 540, w: 357 }, eyes: [[768, 417], [813, 415]], emperorEyes: [[784, 129], [806, 130]] };
+const AEGIS = { cx: 800, cy: 466, hex: 34, half: [340, 426], path: "M512 40H1088Q1140 40 1140 92V840Q1140 892 1088 892H512Q460 892 460 840V92Q460 40 512 40Z", fig: { left: 651, top: 340, h: 450, w: 297 }, eyes: [[772, 437], [811, 435]], emperorEyes: [[784, 129], [806, 130]] };
 function fitAegis() {
   const scale = Math.max(innerWidth / 1600, Math.min(innerHeight / 900, innerWidth / 700));
   byId("aegisStage").style.setProperty("--vt-scale", scale.toFixed(4));
@@ -2755,10 +2757,10 @@ function buildAegis() {
       <defs>
         <linearGradient id="aeWall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0d0709"/><stop offset="1" stop-color="#1a0b0e"/></linearGradient>
         <linearGradient id="aeFloor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#150a0c"/><stop offset="1" stop-color="#050203"/></linearGradient>
-        <linearGradient id="aeShieldFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9fd4ff" stop-opacity=".26"/><stop offset=".55" stop-color="#4a9dff" stop-opacity=".13"/><stop offset="1" stop-color="#2a6dff" stop-opacity=".22"/></linearGradient>
-        <linearGradient id="aeShieldSheen" x1="0" y1="0" x2="1" y2="1"><stop offset=".25" stop-color="#fff" stop-opacity="0"/><stop offset=".4" stop-color="#e8f6ff" stop-opacity=".22"/><stop offset=".48" stop-color="#fff" stop-opacity="0"/></linearGradient>
-        <linearGradient id="aeRimGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f2fbff"/><stop offset=".45" stop-color="#8fcbff"/><stop offset="1" stop-color="#3b7cff"/></linearGradient>
-        <linearGradient id="aePale" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#bfe4ff" stop-opacity="0"/><stop offset=".5" stop-color="#d9f0ff" stop-opacity=".18"/><stop offset="1" stop-color="#bfe4ff" stop-opacity="0"/></linearGradient>
+        <linearGradient id="aeShieldFill" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ff2a3a" stop-opacity=".34"/><stop offset=".22" stop-color="#e3262f" stop-opacity=".18"/><stop offset=".5" stop-color="#ff5a5f" stop-opacity=".12"/><stop offset=".78" stop-color="#e3262f" stop-opacity=".18"/><stop offset="1" stop-color="#9a0c18" stop-opacity=".38"/></linearGradient>
+        <linearGradient id="aeShieldSheen" x1="0" y1="0" x2="1" y2="0"><stop offset=".28" stop-color="#fff" stop-opacity="0"/><stop offset=".36" stop-color="#ffe4e2" stop-opacity=".2"/><stop offset=".42" stop-color="#fff" stop-opacity="0"/></linearGradient>
+        <linearGradient id="aeRimGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe2dc"/><stop offset=".45" stop-color="#ff4a52"/><stop offset="1" stop-color="#a50e1c"/></linearGradient>
+        <linearGradient id="aePale" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ffd0cc" stop-opacity="0"/><stop offset=".5" stop-color="#ffe2dc" stop-opacity=".2"/><stop offset="1" stop-color="#ffd0cc" stop-opacity="0"/></linearGradient>
         <clipPath id="aeShieldClip"><path d="${AEGIS.path}"/></clipPath>
       </defs>
       <rect width="1600" height="500" fill="url(#aeWall)"/>
@@ -2770,8 +2772,8 @@ function buildAegis() {
       <path class="ae-floor-lines" d="M800 470L-400 900M800 470L100 900M800 470L500 900M800 470L1100 900M800 470L1500 900M800 470L2000 900M0 560H1600M0 680H1600M0 820H1600"/>
       <path class="ae-dais" d="M600 470H1000L1040 500H560Z"/><path class="ae-dais" d="M560 500H1040L1080 530H520Z"/>
       <path class="ae-throne" d="M680 470V120Q680 50 800 30Q920 50 920 120V470Z"/><path class="ae-throne-trim" d="M700 460V128Q702 75 800 52Q898 75 900 128V460"/>
-      <g class="ae-floor-cracks"><path d="M800 842 L700 860 L610 852 L520 878"/><path d="M800 842 L880 866 L990 858 L1080 884"/><path d="M800 842 L760 880 L700 900"/><path d="M800 842 L850 884 L905 905"/><path d="M800 842 L640 836 L560 828"/><path d="M800 842 L965 834 L1050 826"/></g>
-      <g class="ae-sigil" transform="translate(800 842) scale(1 .3)"><path d="M0 -150 130 -75V75L0 150 -130 75V-75Z"/><path d="M0 -88 50 0 0 88 -50 0Z"/></g>
+      <g class="ae-floor-cracks"><path d="M800 790 L700 808 L610 800 L520 826"/><path d="M800 790 L880 814 L990 806 L1080 832"/><path d="M800 790 L760 828 L700 848"/><path d="M800 790 L850 832 L905 853"/><path d="M800 790 L640 784 L560 776"/><path d="M800 790 L965 782 L1050 774"/></g>
+      <g class="ae-sigil" transform="translate(800 790) scale(1 .3)"><path d="M0 -150 130 -75V75L0 150 -130 75V-75Z"/><path d="M0 -88 50 0 0 88 -50 0Z"/></g>
     </svg>
     <div class="ae-throne-light"></div>
     <img class="ae-emperor" src="/emperor.webp" alt="" style="left:701px;top:70px;height:250px">
@@ -2782,14 +2784,17 @@ function buildAegis() {
     <div class="ae-dust"></div><div class="ae-shock"><i></i><i></i></div>
     <svg class="vt-abs ae-shield" viewBox="0 0 1600 900">
       <path class="ae-dome-fill" d="${AEGIS.path}" fill="url(#aeShieldFill)"/>
-      <g class="ae-body" clip-path="url(#aeShieldClip)"><rect class="ae-half" x="380" y="0" width="420" height="900"/><rect x="752" y="0" width="96" height="900" fill="url(#aePale)"/></g>
+      <g class="ae-body" clip-path="url(#aeShieldClip)"><rect x="770" y="0" width="60" height="900" fill="url(#aePale)"/><rect class="ae-band" x="460" y="550" width="680" height="56"/></g>
       <g class="ae-hexes" clip-path="url(#aeShieldClip)">${rows.join("")}<path class="ae-sheen" d="${AEGIS.path}" fill="url(#aeShieldSheen)"/></g>
       <g transform="translate(800 470) scale(.955) translate(-800 -470)"><path class="ae-rim bevel" d="${AEGIS.path}"/></g>
       <path class="ae-rim" d="${AEGIS.path}"/>
       <g transform="translate(800 470) scale(.91) translate(-800 -470)"><path class="ae-rim inner" d="${AEGIS.path}"/></g>
       <g class="ae-studs" id="aegisStuds"></g>
-      <g class="ae-crest"><path d="M742 64V22L770 44L800 6L830 44L858 22V64Q800 50 742 64Z"/><circle cx="800" cy="4" r="6"/><circle cx="742" cy="18" r="4.5"/><circle cx="858" cy="18" r="4.5"/></g>
-      <g class="ae-emblem"><path d="M800 680 854 711V773L800 804 746 773V711Z"/><path d="m800 706 21 36-21 36-21-36Z"/></g>
+      <g class="ae-emblem"><g transform="translate(0 112)">
+        <path class="ae-bolt-deco" d="M770 436 700 380 724 374 648 300M830 436 900 380 876 374 952 300M770 496 700 552 724 558 648 632M830 496 900 552 876 558 952 632"/>
+        <path class="ae-wing" d="M728 466Q640 420 560 438Q620 452 640 466Q620 480 560 494Q640 512 728 466Z"/><path class="ae-wing" d="M872 466Q960 420 1040 438Q980 452 960 466Q980 480 1040 494Q960 512 872 466Z"/>
+        <circle class="ae-boss" cx="800" cy="466" r="64"/><circle class="ae-boss inner" cx="800" cy="466" r="34"/><circle class="ae-boss core" cx="800" cy="466" r="9"/>
+      </g></g>
       <g class="ae-cracks">${cracks}</g>
     </svg>
     <div class="ae-fx" id="aegisFx"></div>
@@ -2842,9 +2847,10 @@ function aegisBolt(sx, sy, tx, ty, flight) {
   go.onfinish = () => {
     if (!aegis.running) return bolt.remove();
     aegisHit(ix, iy);
-    // Glance off: reflect the path about the shield's face at the point of impact (taken as
-    // facing out from its centre, which reads right for a curved shield).
-    let nx = ix - AEGIS.cx, ny = iy - AEGIS.cy; const nl = Math.hypot(nx, ny) || 1; nx /= nl; ny /= nl;
+    // Glance off: reflect the path about the face of the box shield it struck (whichever
+    // edge lies nearest the point of impact).
+    const fx = (ix - AEGIS.cx) / AEGIS.half[0], fy = (iy - AEGIS.cy) / AEGIS.half[1];
+    const nx = Math.abs(fx) > Math.abs(fy) ? Math.sign(fx) : 0, ny = nx ? 0 : Math.sign(fy) || -1;
     let dx = ix - sx, dy = iy - sy; const dl = Math.hypot(dx, dy); dx /= dl; dy /= dl;
     const dot = dx * nx + dy * ny, rxd = dx - 2 * dot * nx, ryd = dy - 2 * dot * ny;
     const out = bolt.animate([{ transform: `translate(${ix}px, ${iy}px) rotate(${Math.atan2(ryd, rxd) * 180 / Math.PI}deg)`, opacity: 1 }, { transform: `translate(${ix + rxd * 700}px, ${iy + ryd * 700}px) rotate(${Math.atan2(ryd, rxd) * 180 / Math.PI}deg)`, opacity: 0 }], { duration: 520, easing: "ease-out", fill: "forwards" });
@@ -2875,7 +2881,7 @@ function startAegisCanvas() {
       const px = s.x, py = s.y;
       s.x += s.vx; s.y += s.vy; s.vy += .28; s.vx *= .97;
       const t = 1 - s.life / s.max;
-      g.strokeStyle = s.hot ? `rgba(240,250,255,${t})` : `rgba(${110 + Math.round(90 * t)},${190 + Math.round(50 * t)},255,${t})`;
+      g.strokeStyle = s.hot ? `rgba(255,245,240,${t})` : `rgba(255,${120 + Math.round(110 * t)},${110 + Math.round(90 * t)},${t})`;
       g.lineWidth = s.hot ? 2.4 : 1.6;
       g.beginPath(); g.moveTo(px, py); g.lineTo(s.x, s.y); g.stroke();
       return true;

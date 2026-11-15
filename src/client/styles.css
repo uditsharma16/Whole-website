@@ -875,7 +875,7 @@ body.quake :is(.stage, .rail, .topbar, .code-lines, .rite-stage) { animation: qu
 .ae-eye { position: absolute; width: 30px; height: 11px; translate: -50% -50%; border-radius: 50%; background: radial-gradient(ellipse, #fff 0 22%, #ffd34a 50%, rgba(255,170,30,0) 74%); box-shadow: 0 0 14px #ffb21a, 0 0 34px rgba(255,170,30,.8); opacity: 0; transition: opacity .25s ease .25s, transform .3s ease; }
 .aegis-rite.a3 .ae-eye { opacity: 1; animation: ae-eye 1.6s ease-in-out .5s infinite; }
 .aegis-rite.a5 .ae-eye { transform: scale(1.5, 1.3); }
-.ae-dust { position: absolute; left: 800px; top: 842px; width: 1200px; height: 200px; translate: -50% -50%; border-radius: 50%; background: radial-gradient(ellipse, rgba(120,90,80,.5), rgba(70,40,40,.25) 40%, transparent 68%); opacity: 0; transform: scale(.2); }
+.ae-dust { position: absolute; left: 800px; top: 790px; width: 1200px; height: 200px; translate: -50% -50%; border-radius: 50%; background: radial-gradient(ellipse, rgba(120,90,80,.5), rgba(70,40,40,.25) 40%, transparent 68%); opacity: 0; transform: scale(.2); }
 .aegis-rite.a3 .ae-dust { animation: ae-dust 1.4s ease-out forwards; }
 
 .ae-shield { opacity: 0; transition: opacity .15s; }
@@ -884,26 +884,27 @@ body.quake :is(.stage, .rail, .topbar, .code-lines, .rite-stage) { animation: qu
 .ae-sheen { opacity: 0; transform-box: fill-box; transform-origin: center; transition: opacity .8s ease .5s; } .aegis-rite.a3 .ae-sheen { opacity: 1; animation: ae-sheen 3.2s ease-in-out 1s infinite; }
 .aegis-rite.a3 .ae-dome-fill { opacity: 1; }
 .aegis-rite.a5 .ae-dome-fill { opacity: 1; filter: brightness(1.4); }
-.ae-hex { fill: rgba(150,210,255,.015); stroke: rgba(215,240,255,calc(.025 + var(--rim) * .045)); stroke-width: 1.6; stroke-linejoin: round; transform-box: fill-box; transform-origin: center; transform: scale(0); }
+.ae-hex { fill: rgba(255,120,120,.012); stroke: rgba(255,215,210,calc(.03 + var(--rim) * .05)); stroke-width: 1.6; stroke-linejoin: round; transform-box: fill-box; transform-origin: center; transform: scale(0); }
 .aegis-rite.a3 .ae-hex { transform: none; transition: transform .42s cubic-bezier(.2,1.5,.4,1) var(--d), fill .5s ease, stroke .5s ease; animation: ae-shimmer 2.6s ease-in-out calc(var(--d) + .6s) infinite; }
 .aegis-rite.a3 .ae-hex.hit { animation: ae-hex-hit .55s ease-out; }
-.aegis-rite.a5 .ae-hex.strain { fill: rgba(255,90,40,.3); stroke: #ffd2a0; animation: ae-strain .14s steps(2) infinite; }
+.aegis-rite.a5 .ae-hex.strain { fill: rgba(255,230,200,.38); stroke: #fff4e0; animation: ae-strain .14s steps(2) infinite; }
 .aegis-rite.a6 .ae-hex { opacity: 0; transform: translate(var(--ox), var(--oy)) rotate(var(--spin)) scale(.5); transition: transform 1s cubic-bezier(.15,.7,.3,1), opacity 1s ease .1s; animation: none; }
-.ae-rim { fill: none; stroke: url(#aeRimGrad); stroke-width: 15; stroke-linejoin: round; stroke-dasharray: 3400; stroke-dashoffset: 3400; opacity: 0; transform-box: fill-box; transform-origin: center; filter: drop-shadow(0 0 6px #6ab8ff) drop-shadow(0 0 20px rgba(60,140,255,.8)); }
-.ae-rim.inner { stroke-width: 2.5; stroke: rgba(215,240,255,.75); filter: drop-shadow(0 0 5px #4a9dff); }
-.ae-rim.bevel { stroke-width: 26; stroke: rgba(70,140,255,.22); filter: none; }
+.ae-rim { fill: none; stroke: url(#aeRimGrad); stroke-width: 16; stroke-linejoin: round; stroke-dasharray: 3400; stroke-dashoffset: 3400; opacity: 0; transform-box: fill-box; transform-origin: center; filter: drop-shadow(0 0 6px #ff4a52) drop-shadow(0 0 20px rgba(227,38,47,.8)); }
+.ae-rim.inner { stroke-width: 2.5; stroke: rgba(255,220,214,.75); filter: drop-shadow(0 0 5px #ff3a44); }
+.ae-rim.bevel { stroke-width: 28; stroke: rgba(160,10,24,.32); filter: none; }
 .ae-body { opacity: 0; transition: opacity .5s ease .2s; } .aegis-rite.a3 .ae-body { opacity: 1; }
-.ae-half { fill: rgba(220,240,255,.07); }
-.ae-studs circle { fill: #eaf7ff; stroke: #3b7cff; stroke-width: 2; opacity: 0; filter: drop-shadow(0 0 4px #6ab8ff); transition: opacity .2s ease calc(.25s + var(--i) * .012s); }
+.ae-band { fill: rgba(255,200,190,.06); stroke: rgba(255,190,180,.25); stroke-width: 1.5; }
+.ae-studs circle { fill: #ffe6de; stroke: #a50e1c; stroke-width: 2; opacity: 0; filter: drop-shadow(0 0 4px #ff3a44); transition: opacity .2s ease calc(.25s + var(--i) * .012s); }
 .aegis-rite.a3 .ae-studs circle { opacity: 1; }
 .aegis-rite.a6 .ae-studs circle, .aegis-rite.a6 .ae-body { opacity: 0; transition: opacity .35s ease; }
-.ae-crest path, .ae-crest circle { fill: rgba(150,210,255,.3); stroke: #e6f6ff; stroke-width: 3; stroke-linejoin: round; }
-.ae-crest { opacity: 0; transform-box: fill-box; transform-origin: 50% 100%; transform: scale(.4) translateY(30px); filter: drop-shadow(0 0 6px #6ab8ff) drop-shadow(0 0 18px rgba(60,140,255,.8)); }
-.aegis-rite.a3 .ae-crest { opacity: 1; transform: none; transition: transform .5s cubic-bezier(.2,1.6,.4,1) .35s, opacity .3s ease .35s; }
-.ae-emblem path { fill: none; stroke: rgba(200,235,255,.45); stroke-width: 4; stroke-linejoin: round; }
-.ae-emblem { opacity: 0; transform-box: fill-box; transform-origin: center; transition: opacity .8s ease .6s; filter: drop-shadow(0 0 8px rgba(80,160,255,.8)); }
+.ae-emblem .ae-bolt-deco { fill: none; stroke: rgba(255,214,160,.7); stroke-width: 5; stroke-linejoin: miter; stroke-linecap: round; }
+.ae-emblem .ae-wing { fill: rgba(255,200,160,.14); stroke: rgba(255,214,160,.65); stroke-width: 2.5; stroke-linejoin: round; }
+.ae-emblem .ae-boss { fill: rgba(255,90,90,.16); stroke: rgba(255,220,200,.85); stroke-width: 4; }
+.ae-emblem .ae-boss.inner { fill: rgba(255,170,150,.18); stroke-width: 3; }
+.ae-emblem .ae-boss.core { fill: rgba(255,240,230,.7); stroke: none; }
+.ae-emblem { opacity: 0; transform-box: fill-box; transform-origin: center; transition: opacity .8s ease .5s; filter: drop-shadow(0 0 8px rgba(255,90,60,.7)); }
 .aegis-rite.a3 .ae-emblem { opacity: 1; }
-.aegis-rite.a6 .ae-crest, .aegis-rite.a6 .ae-emblem, .aegis-rite.a6 .ae-sheen { opacity: 0; transform: scale(1.6); transition: transform .7s cubic-bezier(.2,.7,.3,1), opacity .6s ease; animation: none; }
+.aegis-rite.a6 .ae-emblem, .aegis-rite.a6 .ae-sheen { opacity: 0; transform: scale(1.6); transition: transform .7s cubic-bezier(.2,.7,.3,1), opacity .6s ease; animation: none; }
 .aegis-rite.a3 .ae-rim { opacity: 1; stroke-dashoffset: 0; transition: stroke-dashoffset .4s cubic-bezier(.3,.7,.3,1), opacity .1s; }
 .aegis-rite.a6 .ae-rim, .aegis-rite.a6 .ae-dome-fill { opacity: 0; transform: scale(1.5); transition: transform .7s cubic-bezier(.2,.7,.3,1), opacity .7s ease; }
 .ae-crack { fill: none; stroke: #fff6e0; stroke-width: 2.6; stroke-linejoin: round; stroke-dasharray: 600; stroke-dashoffset: 600; filter: drop-shadow(0 0 4px #ffb84a) drop-shadow(0 0 10px #ff6a2a); }
@@ -914,23 +915,23 @@ body.quake :is(.stage, .rail, .topbar, .code-lines, .rite-stage) { animation: qu
 .ae-emperor-eye { position: absolute; width: 9px; height: 4px; translate: -50% -50%; border-radius: 50%; background: #ff4a4a; box-shadow: 0 0 6px #ff2a2a, 0 0 14px rgba(255,30,40,.8); opacity: 0; transition: opacity .6s ease .8s; }
 .aegis-rite.a1 .ae-emperor-eye { opacity: .55; }
 .aegis-rite.a7 .ae-emperor-eye { opacity: 1; transition-delay: 1.6s; }
-.ae-shock { position: absolute; left: 800px; top: 842px; width: 0; height: 0; }
+.ae-shock { position: absolute; left: 800px; top: 790px; width: 0; height: 0; }
 .ae-shock i { position: absolute; left: 0; top: 0; width: 1500px; height: 230px; translate: -50% -50%; border-radius: 50%; border: 3px solid rgba(255,214,160,.8); box-shadow: 0 0 18px rgba(255,160,60,.8), inset 0 0 18px rgba(255,160,60,.5); opacity: 0; scale: .05; }
 .aegis-rite.a3 .ae-shock i { animation: ae-shock .75s cubic-bezier(.1,.7,.3,1) forwards; }
 .aegis-rite.a3 .ae-shock i + i { animation-delay: .12s; }
 .ae-floor-cracks path { fill: none; stroke: #ffb35a; stroke-width: 3; stroke-linejoin: round; stroke-dasharray: 300; stroke-dashoffset: 300; opacity: .85; filter: drop-shadow(0 0 5px #ff7a2a); }
 .aegis-rite.a3 .ae-floor-cracks path { stroke-dashoffset: 0; transition: stroke-dashoffset .35s ease-out; }
 .aegis-rite.a7 .ae-floor-cracks path { opacity: .4; transition: opacity 1.5s; }
-.ae-bolt { position: absolute; left: -120px; top: -3px; width: 120px; height: 6px; border-radius: 3px; transform-origin: 100% 50%; background: linear-gradient(90deg, transparent, rgba(255,140,60,.55) 40%, #ffe6c8 85%, #fff); box-shadow: 0 0 10px #ff7a2a, 0 0 22px rgba(255,90,30,.7); }
+.ae-bolt { position: absolute; left: -120px; top: -3px; width: 120px; height: 6px; border-radius: 3px; transform-origin: 100% 50%; background: linear-gradient(90deg, transparent, rgba(110,190,255,.55) 40%, #e6f6ff 85%, #fff); box-shadow: 0 0 10px #4ab0ff, 0 0 22px rgba(60,150,255,.7); }
 .ae-ripple { position: absolute; width: 0; height: 0; }
-.ae-ripple::before { content: ""; position: absolute; left: 0; top: 0; width: 150px; height: 110px; translate: -50% -50%; border-radius: 50%; border: 2px solid rgba(220,242,255,.95); box-shadow: 0 0 14px rgba(80,170,255,.9), inset 0 0 12px rgba(120,190,255,.6); animation: ae-ripple .7s ease-out forwards; }
+.ae-ripple::before { content: ""; position: absolute; left: 0; top: 0; width: 150px; height: 110px; translate: -50% -50%; border-radius: 50%; border: 2px solid rgba(255,226,220,.95); box-shadow: 0 0 14px rgba(255,60,70,.9), inset 0 0 12px rgba(255,110,110,.6); animation: ae-ripple .7s ease-out forwards; }
 .ae-ripple.big::before { width: 260px; height: 190px; border-color: rgba(255,240,220,.9); box-shadow: 0 0 16px rgba(255,150,60,.8), inset 0 0 14px rgba(255,170,80,.6); }
 .ae-canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
-.ae-beam { position: absolute; height: 150px; margin-top: -75px; transform-origin: 0 50%; transform: scaleX(0); opacity: 0; background: linear-gradient(180deg, transparent, rgba(255,90,30,.45) 22%, #ffd2a8 42%, #fff 50%, #ffd2a8 58%, rgba(255,90,30,.45) 78%, transparent); filter: drop-shadow(0 0 18px rgba(255,110,40,.9)); }
-.ae-beam i { position: absolute; right: -140px; top: 50%; width: 280px; height: 280px; translate: 0 -50%; border-radius: 50%; background: radial-gradient(circle, #fff 0 18%, #ffe2c4 32%, rgba(255,110,40,.5) 52%, transparent 70%); }
+.ae-beam { position: absolute; height: 150px; margin-top: -75px; transform-origin: 0 50%; transform: scaleX(0); opacity: 0; background: linear-gradient(180deg, transparent, rgba(50,130,255,.45) 22%, #b8e4ff 42%, #fff 50%, #b8e4ff 58%, rgba(50,130,255,.45) 78%, transparent); filter: drop-shadow(0 0 18px rgba(60,150,255,.9)); }
+.ae-beam i { position: absolute; right: -140px; top: 50%; width: 280px; height: 280px; translate: 0 -50%; border-radius: 50%; background: radial-gradient(circle, #fff 0 18%, #cdeeff 32%, rgba(60,150,255,.5) 52%, transparent 70%); }
 .aegis-rite.a5 .ae-beam { opacity: 1; transform: none; transition: transform .22s ease-in; animation: ae-beam-hum .09s linear infinite; }
 .aegis-rite.a6 .ae-beam { opacity: 0; transition: opacity .25s ease; animation: none; }
-.ae-flash { position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 52%, #f6fcff, rgba(170,220,255,.85) 45%, rgba(70,150,255,.35) 75%); opacity: 0; }
+.ae-flash { position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 52%, #fff6f4, rgba(255,170,160,.85) 45%, rgba(227,38,47,.35) 75%); opacity: 0; }
 .aegis-rite.a6 .ae-flash { animation: ae-flash .9s ease-out forwards; }
 
 .ae-alarm { position: absolute; z-index: 2; left: 50%; top: 7%; translate: -50% 0; display: flex; align-items: center; gap: .7rem; margin: 0; color: #ff5a5f; font: 400 clamp(.7rem, 1.4vw, .9rem) var(--mono); letter-spacing: .4em; text-transform: uppercase; white-space: nowrap; text-shadow: 0 0 .8rem rgba(255,40,50,.8); opacity: 0; transition: opacity .4s ease; }
@@ -961,8 +962,8 @@ body.quake :is(.stage, .rail, .topbar, .code-lines, .rite-stage) { animation: qu
 @keyframes ae-shock { 0% { opacity: 1; scale: .05; } 100% { opacity: 0; scale: 1; } }
 @keyframes ae-dust { 0% { opacity: .9; transform: scale(.2); } 100% { opacity: 0; transform: scale(1.4); } }
 @keyframes ae-shimmer { 0%, 100% { opacity: 1; } 50% { opacity: .72; } }
-@keyframes ae-hex-hit { 0% { fill: rgba(235,248,255,.85); stroke: #fff; } 60% { fill: rgba(170,220,255,.25); stroke: rgba(230,246,255,.8); } 100% { fill: rgba(150,210,255,.015); } }
-@keyframes ae-strain { 50% { fill: rgba(255,140,60,.5); } }
+@keyframes ae-hex-hit { 0% { fill: rgba(255,240,236,.85); stroke: #fff; } 60% { fill: rgba(255,120,120,.28); stroke: rgba(255,225,220,.8); } 100% { fill: rgba(255,120,120,.012); } }
+@keyframes ae-strain { 50% { fill: rgba(255,250,235,.6); } }
 @keyframes ae-ripple { from { opacity: 1; scale: .2; } to { opacity: 0; scale: 1.7; } }
 @keyframes ae-beam-hum { 0%, 100% { scale: 1 1; } 50% { scale: 1 .82; } }
 @keyframes ae-sheen { 0%, 100% { opacity: .5; } 50% { opacity: 1; } }
