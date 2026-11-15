@@ -2784,13 +2784,13 @@ function buildAegis() {
     <div class="ae-dust"></div><div class="ae-shock"><i></i><i></i></div>
     <svg class="vt-abs ae-shield" viewBox="0 0 1600 900">
       <path class="ae-dome-fill" d="${AEGIS.path}" fill="url(#aeShieldFill)"/>
-      <g class="ae-body" clip-path="url(#aeShieldClip)"><rect x="770" y="0" width="60" height="900" fill="url(#aePale)"/><rect class="ae-band" x="460" y="550" width="680" height="56"/></g>
+      <g class="ae-body" clip-path="url(#aeShieldClip)"><rect x="770" y="0" width="60" height="900" fill="url(#aePale)"/><rect class="ae-band" x="460" y="508" width="680" height="56"/></g>
       <g class="ae-hexes" clip-path="url(#aeShieldClip)">${rows.join("")}<path class="ae-sheen" d="${AEGIS.path}" fill="url(#aeShieldSheen)"/></g>
       <g transform="translate(800 470) scale(.955) translate(-800 -470)"><path class="ae-rim bevel" d="${AEGIS.path}"/></g>
       <path class="ae-rim" d="${AEGIS.path}"/>
       <g transform="translate(800 470) scale(.91) translate(-800 -470)"><path class="ae-rim inner" d="${AEGIS.path}"/></g>
       <g class="ae-studs" id="aegisStuds"></g>
-      <g class="ae-emblem"><g transform="translate(0 112)">
+      <g class="ae-emblem"><g transform="translate(0 70)">
         <path class="ae-bolt-deco" d="M770 436 700 380 724 374 648 300M830 436 900 380 876 374 952 300M770 496 700 552 724 558 648 632M830 496 900 552 876 558 952 632"/>
         <path class="ae-wing" d="M728 466Q640 420 560 438Q620 452 640 466Q620 480 560 494Q640 512 728 466Z"/><path class="ae-wing" d="M872 466Q960 420 1040 438Q980 452 960 466Q980 480 1040 494Q960 512 872 466Z"/>
         <circle class="ae-boss" cx="800" cy="466" r="64"/><circle class="ae-boss inner" cx="800" cy="466" r="34"/><circle class="ae-boss core" cx="800" cy="466" r="9"/>
