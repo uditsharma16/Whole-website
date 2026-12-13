@@ -2226,8 +2226,8 @@ function drawLightning() {
     if (bolt.life <= 0) { bolts.splice(i, 1); continue; }
     const flicker = bolt.life * (.65 + Math.random() * .35);
     const trace = () => { lctx.beginPath(); bolt.points.forEach(([x, y], index) => (index ? lctx.lineTo(x, y) : lctx.moveTo(x, y))); lctx.stroke(); };
-    // Nightsister magick crackles green while the Halloween theme is on.
-    const [glow, core] = halloween.on ? ["90,255,120", "225,255,225"] : ["140,120,255", "235,232,255"];
+    // Frost-blue at Christmas; Nightsister magick crackles green while the Halloween theme is on.
+    const [glow, core] = christmas.on ? ["120,200,255", "238,250,255"] : halloween.on ? ["90,255,120", "225,255,225"] : ["140,120,255", "235,232,255"];
     if (!perf.lite) { lctx.shadowColor = `rgba(${glow},.9)`; lctx.shadowBlur = 18; }
     lctx.strokeStyle = `rgba(${glow},${(flicker * .55).toFixed(3)})`; lctx.lineWidth = bolt.width * 3.2; trace();
     lctx.shadowBlur = 0;
@@ -2451,7 +2451,7 @@ function riteSprites() {
 async function emperorImage() {
   if (rite.image) return rite.image;
   const img = byId("riteEmperor");
-  if (!img.getAttribute("src")) img.src = "/emperor.webp";
+  if (img.getAttribute("src") !== art("emperor")) img.src = art("emperor");
   await img.decode().catch(() => {});
   // Edge of the silhouette: opaque pixels next to transparent ones, with the way out.
   const c = document.createElement("canvas"); c.width = img.naturalWidth || 339; c.height = img.naturalHeight || 429;
@@ -2640,7 +2640,7 @@ async function summonKame() {
   buildKame();
   await emperorImage(); // also reads the outline of his silhouette for the aura
   const img = byId("kameEmperor");
-  if (!img.getAttribute("src")) img.src = "/emperor.webp";
+  if (img.getAttribute("src") !== art("emperor")) img.src = art("emperor");
   await img.decode().catch(() => {});
   const overlay = byId("kameRite");
   const still = reducedMotion.matches;
@@ -2746,7 +2746,7 @@ function buildAegis() {
   const guards = [[300, 820, 420], [1300, 820, 420], [470, 640, 300], [1130, 640, 300], [580, 520, 220], [1020, 520, 220]].map(([gx, feet, tall], i) => {
     const { left, top, w: gw } = place(gx, feet, tall), blade = tall * .42, flip = gx > 800 ? " flip" : "";
     const hx = gx > 800 ? left + (1 - P.hilt[0]) * gw : left + P.hilt[0] * gw;
-    return `<img class="ae-guard${flip}" src="/dhg-saber.webp" alt="" style="left:${left.toFixed(0)}px;top:${top.toFixed(0)}px;height:${tall}px;--i:${i}">
+    return `<img class="ae-guard${flip}" src="${art("dhg-saber")}" alt="" style="left:${left.toFixed(0)}px;top:${top.toFixed(0)}px;height:${tall}px;--i:${i}">
       <i class="ae-guard-blade${flip}" style="left:${hx.toFixed(0)}px;top:${(top + P.hilt[1] * tall - blade).toFixed(0)}px;height:${blade.toFixed(0)}px;--i:${i}"></i>
       <i class="ae-guard-visor" style="left:${(left + P.visor[0] * gw).toFixed(0)}px;top:${(top + P.visor[1] * tall).toFixed(0)}px;width:${(tall * .05).toFixed(1)}px;--i:${i}"></i>`;
   }).join("");
@@ -2776,10 +2776,10 @@ function buildAegis() {
       <g class="ae-sigil" transform="translate(800 790) scale(1 .3)"><path d="M0 -150 130 -75V75L0 150 -130 75V-75Z"/><path d="M0 -88 50 0 0 88 -50 0Z"/></g>
     </svg>
     <div class="ae-throne-light"></div>
-    <img class="ae-emperor" src="/emperor.webp" alt="" style="left:701px;top:70px;height:250px">
+    <img class="ae-emperor" src="${art("emperor")}" alt="" style="left:701px;top:70px;height:250px">
     ${AEGIS.emperorEyes.map(([x, y]) => `<i class="ae-emperor-eye" style="left:${x}px;top:${y}px"></i>`).join("")}
     <div class="ae-guards">${guards}</div>
-    <div class="ae-drop"><div class="ae-figure" style="left:${f.left}px;top:${f.top}px;width:${f.w}px;height:${f.h}px"><img src="/aegis.webp" alt=""></div>
+    <div class="ae-drop"><div class="ae-figure" style="left:${f.left}px;top:${f.top}px;width:${f.w}px;height:${f.h}px"><img src="${art("aegis")}" alt=""></div>
       ${AEGIS.eyes.map(([x, y]) => `<i class="ae-eye" style="left:${x}px;top:${y}px"></i>`).join("")}</div>
     <div class="ae-dust"></div><div class="ae-shock"><i></i><i></i></div>
     <svg class="vt-abs ae-shield" viewBox="0 0 1600 900">
@@ -2997,7 +2997,7 @@ async function summonRegent() {
   closeSearch(); closeLightbox(); closeMenus();
   buildRegent(); layRegentSlashes();
   const overlay = byId("regentRite"), img = byId("regentImage"), rig = byId("regentRig"), sword = byId("regentSword");
-  if (!img.getAttribute("src")) img.src = "/regent.webp";
+  if (img.getAttribute("src") !== art("regent")) img.src = art("regent");
   await img.decode().catch(() => {});
   const still = reducedMotion.matches;
   overlay.className = `regent-rite${still ? " still" : ""}`;
@@ -3079,7 +3079,7 @@ function buildGuard() {
     const blade = tall * .42;
     // Each guard holds the same two poses as the Commandant: at rest, then with the saber drawn.
     const at = `left:${left.toFixed(0)}px;top:${top.toFixed(0)}px;height:${tall}px;--i:${i}`;
-    return `<img class="dg-line" src="/dhg-idle.webp" alt="" style="${at}"><img class="dg-line dg-line-armed" src="/dhg-saber.webp" alt="" style="${at}">
+    return `<img class="dg-line" src="${art("dhg-idle")}" alt="" style="${at}"><img class="dg-line dg-line-armed" src="${art("dhg-saber")}" alt="" style="${at}">
       <i class="dg-line-visor" style="left:${(left + P.visor[0] * w).toFixed(0)}px;top:${(top + P.visor[1] * tall).toFixed(0)}px;width:${(tall * .05).toFixed(1)}px;--i:${i}"></i>
       <i class="dg-line-blade" style="left:${(left + P.hilt[0] * w).toFixed(0)}px;top:${(top + P.hilt[1] * tall - blade).toFixed(0)}px;height:${blade.toFixed(0)}px;--i:${i}"></i>`;
   }).join("");
@@ -3103,8 +3103,8 @@ function buildGuard() {
     <div class="dg-shock"><i></i></div><div class="dg-shadow"></div>
     <div class="dg-bladelight" style="left:${hx.toFixed(0)}px;top:${(hy - 110).toFixed(0)}px"></div>
     <div class="dg-hero" style="left:${hero.left.toFixed(0)}px;top:${hero.top.toFixed(0)}px;width:${hero.w.toFixed(0)}px;height:540px">
-      <img class="dg-idle" id="guardImage" src="/dhg-idle.webp" alt="The Lord Commandant of the Dark Honor Guard" width="1120" height="1040" />
-      <img class="dg-saber" src="/dhg-saber.webp" alt="" width="1120" height="1040" /></div>
+      <img class="dg-idle" id="guardImage" src="${art("dhg-idle")}" alt="The Lord Commandant of the Dark Honor Guard" width="1120" height="1040" />
+      <img class="dg-saber" src="${art("dhg-saber")}" alt="" width="1120" height="1040" /></div>
     <div class="dg-blade" style="left:${hx.toFixed(0)}px;top:${(hy - 290).toFixed(0)}px"></div>
     <div class="dg-sparks" style="left:${hx.toFixed(0)}px;top:${hy.toFixed(0)}px">${sparks}</div>
     <div class="dg-visor" style="left:${vx.toFixed(0)}px;top:${vy.toFixed(0)}px"></div>
@@ -3202,7 +3202,7 @@ async function summonHand() {
   hand.running = true;
   closeSearch(); closeLightbox(); closeMenus();
   const overlay = byId("handRite"), img = byId("handImage");
-  if (!img.getAttribute("src")) { img.addEventListener("error", () => { img.style.visibility = "hidden"; }, { once: true }); img.src = "/maleagant.webp"; }
+  if (img.getAttribute("src") !== art("maleagant")) { img.addEventListener("error", () => { img.style.visibility = "hidden"; }, { once: true }); img.src = art("maleagant"); }
   await img.decode().catch(() => {});
   const still = reducedMotion.matches;
   overlay.className = `hand-rite${still ? " still" : ""}`;
@@ -3373,7 +3373,7 @@ async function summonWrath() {
   closeSearch(); closeLightbox(); closeMenus();
   buildWrath();
   const overlay = byId("wrathRite"), img = byId("wrathImage"), stage = byId("wrathStage");
-  if (!img.getAttribute("src")) img.src = "/astarion.webp";
+  if (img.getAttribute("src") !== art("astarion")) img.src = art("astarion");
   await img.decode().catch(() => {});
   const still = reducedMotion.matches;
   overlay.className = `wrath-rite${still ? " still" : ""}`;
@@ -3553,7 +3553,7 @@ async function summonVoice() {
   closeSearch(); closeLightbox(); closeMenus();
   buildVoice();
   const overlay = byId("voiceRite"), img = byId("voiceImage"), stage = byId("voiceStage");
-  if (!img.getAttribute("src")) img.src = "/voice.webp";
+  if (img.getAttribute("src") !== art("voice")) img.src = art("voice");
   await img.decode().catch(() => {});
   const still = reducedMotion.matches;
   overlay.className = `voice-rite${still ? " still" : ""}${perf.lite ? " lite" : ""}`;
@@ -3990,6 +3990,179 @@ function toggleHalloween() {
   if (halloween.on) DROID_QUIPS.push(...HW_QUIPS);
 }
 
+/* ───────── Seasonal wrapper: Christmas ─────────
+ * Life Day comes to the archive. On by default for the season, with a rail switch back to
+ * the classic archive (remembered per visitor). The embers fall as snow, Force lightning
+ * crackles frost-blue, and a fixed layer behind the page holds strings of twinkling lights,
+ * a Sith Christmas tree crowned with the Order's crimson hexagon, drifting snow crystals
+ * and snowdrifts along the foot of the screen. Press the pile of gifts for a surprise.
+ * Every summoned rite wears the season: each Sith wears a Santa hat and the Emperor
+ * himself comes as Santa (the art lives in the *-xmas.webp copies). The droid wears a
+ * Santa hat, and a greeting from the Powerbase and the Dark Honor Guard opens each visit.
+ * Lite mode and reduced motion hold the scene still. The <head> script in index.html
+ * applies the class before first paint and carries the same end date: keep both in step.
+ * Site-wide off: CHRISTMAS.enabled = false (and drop the class from that script). */
+const CHRISTMAS = { enabled: true, until: "2027-01-07" };
+const XM_PREF = "tso-christmas";
+const christmas = { on: false, built: false, recolor: null, gifts: 0 };
+const XM_SNOW = ["255,255,255", "232,244,255", "210,230,255", "246,250,255", "255,214,130"];
+const XM_ART = ["emperor", "maleagant", "astarion", "regent", "voice", "aegis", "dhg-idle", "dhg-saber"];
+const XM_QUIPS = [
+  "The Emperor checked his list. Twice.",
+  "Naughty or nice, the Sith accept both.",
+  "Peace is a lie. Presents are not.",
+  "Press the gifts. The Powerbase insists.",
+  "Ho ho ho. That is Sith for “kneel”.",
+  "Type “emperor”. He has a new outfit.",
+  "Even the Dark Honor Guard wear the hat this season.",
+  "Merry Christmas from the Powerbase and the Dark Honor Guard.",
+];
+const XM_GIFT_LINES = ["Ho ho ho!", "A gift from the Emperor. Do not return it.", "Unwrapped. The Hand saw that.", "Glory and good tidings!", "More gifts. The Wrath conquered a toy shop.", "The Dark Honor Guard approved this present."];
+/* The archive's art, dressed for the season while the theme is on. */
+function art(name) { return `/${name}${christmas.on ? "-xmas" : ""}.webp`; }
+function swapArt() {
+  rite.image = null; // the Emperor's aura traces his silhouette, hat and all
+  for (const img of document.querySelectorAll('img[src$=".webp"]')) {
+    const match = img.getAttribute("src").match(/^\/([a-z-]+?)(-xmas)?\.webp$/);
+    if (match && XM_ART.includes(match[1]) && img.getAttribute("src") !== art(match[1])) img.src = art(match[1]);
+  }
+}
+function swapSeasonText(on) {
+  for (const el of document.querySelectorAll("[data-xmas]")) {
+    if (!("plain" in el.dataset)) el.dataset.plain = el.textContent;
+    el.textContent = on ? el.dataset.xmas : el.dataset.plain;
+  }
+}
+function christmasInSeason() {
+  return CHRISTMAS.enabled && Date.now() < new Date(`${CHRISTMAS.until}T00:00:00`).getTime();
+}
+const XM_FLAKE = `<svg viewBox="-20 -20 40 40"><g stroke="currentColor" stroke-width="1.6" stroke-linecap="round" fill="none">${[0, 60, 120].map((a) => `<g transform="rotate(${a})"><path d="M0-17V17"/><path d="M-5-12 0-7 5-12M-5 12 0 7 5 12"/></g>`).join("")}</g></svg>`;
+const XM_GIFT = (body, ribbon, w, h, lid = 6) => `<svg viewBox="0 0 ${w} ${h + 12}"><path d="M${w / 2} 10C${w / 2 - 4} 2 ${w / 2 - 16} 0 ${w / 2 - 16} 6S${w / 2 - 4} 10 ${w / 2} 10ZM${w / 2} 10C${w / 2 + 4} 2 ${w / 2 + 16} 0 ${w / 2 + 16} 6S${w / 2 + 4} 10 ${w / 2} 10Z" fill="${ribbon}"/><rect x="2" y="${10 + lid}" width="${w - 4}" height="${h - lid}" rx="2" fill="${body}"/><rect x="0" y="10" width="${w}" height="${lid + 1}" rx="2" fill="${body}" style="filter:brightness(1.18)"/><rect x="${w / 2 - 4}" y="10" width="8" height="${h}" fill="${ribbon}"/><rect x="2" y="${10 + lid + (h - lid) * .45}" width="${w - 4}" height="6" fill="${ribbon}" opacity=".85"/><rect x="2" y="${10 + lid}" width="${w - 4}" height="${(h - lid) * .3}" fill="#fff" opacity=".07"/></svg>`;
+function xmLights() {
+  // Swags of fairy lights along the top of the viewport, bulbs hung along each curve.
+  const colors = ["#ff3b44", "#4fdc63", "#ffcf5a", "#5ab8ff", "#ff7ad9"];
+  const swags = 6, width = 1600, sag = 46;
+  let wire = "", bulbs = "";
+  for (let i = 0; i < swags; i += 1) {
+    const x0 = (i * width) / swags, x1 = ((i + 1) * width) / swags, mid = (x0 + x1) / 2;
+    wire += `M${x0} 4Q${mid} ${sag * 2} ${x1} 4`;
+    for (let k = 1; k < 6; k += 1) {
+      const t = k / 6, x = (1 - t) * (1 - t) * x0 + 2 * (1 - t) * t * mid + t * t * x1, y = (1 - t) * (1 - t) * 4 + 2 * (1 - t) * t * sag * 2 + t * t * 4;
+      const n = i * 5 + k;
+      bulbs += `<g class="xm-bulb" style="--c:${colors[n % colors.length]};--tw:${(1.6 + (n * 37 % 17) / 10).toFixed(1)}s;--d:-${((n * 53) % 29 / 10).toFixed(1)}s" transform="translate(${x.toFixed(1)} ${y.toFixed(1)})"><rect x="-3" y="0" width="6" height="5" rx="1" fill="#2a3a30"/><ellipse class="xm-glass" cx="0" cy="12" rx="5.5" ry="8.5"/></g>`;
+    }
+  }
+  return `<svg class="xm-lights" viewBox="0 0 1600 110"><path class="xm-wire" d="${wire}"/>${bulbs}</svg>`;
+}
+function xmTree() {
+  // A dark pine in tiers, wound with a gold garland and hung with baubles, crowned with the
+  // Order's crimson hexagon in place of a star.
+  const tiers = [[120, 300, 110], [98, 232, 90], [76, 170, 70], [52, 112, 50]];
+  const body = tiers.map(([half, y, tall]) => `<path d="M${150 - half} ${y}Q150 ${y - 14} ${150 + half} ${y}L150 ${y - tall - 40}Z"/>`).join("");
+  const baubles = [[96, 280, "#e3262f"], [190, 286, "#ffcf5a"], [132, 246, "#5ab8ff"], [210, 230, "#e3262f"], [86, 214, "#ffcf5a"], [160, 196, "#e3262f"], [118, 160, "#4fdc63"], [184, 150, "#ffcf5a"], [146, 112, "#e3262f"], [124, 92, "#5ab8ff"], [168, 78, "#ff7ad9"], [236, 290, "#5ab8ff"], [62, 292, "#ff7ad9"]];
+  return `<svg class="xm-tree" viewBox="0 0 300 360">
+    <rect x="136" y="296" width="28" height="36" fill="#2a1810"/>
+    <g class="xm-pine">${body}</g>
+    <path class="xm-garland" d="M88 120Q150 150 200 112M70 186Q150 222 226 176M58 254Q150 294 248 240"/>
+    ${baubles.map(([x, y, c], i) => `<circle class="xm-bauble" cx="${x}" cy="${y}" r="${i % 3 ? 7 : 8.5}" style="--c:${c};--d:-${(i * .7).toFixed(1)}s"/>`).join("")}
+    <g transform="translate(150 22)"><g class="xm-hex"><path d="M0-20 17-10V10L0 20-17 10V-10Z"/><path class="xm-hex-core" d="M0-9 6 0 0 9-6 0Z"/></g></g>
+  </svg>`;
+}
+function buildChristmas() {
+  if (christmas.built) return;
+  christmas.built = true;
+  const flakes = [
+    { x: "22vw", s: 34, dur: 26, delay: -4 }, { x: "41vw", s: 22, dur: 31, delay: -17 }, { x: "58vw", s: 28, dur: 24, delay: -9 },
+    { x: "73vw", s: 18, dur: 34, delay: -22, wide: true }, { x: "86vw", s: 26, dur: 29, delay: -13 }, { x: "33vw", s: 16, dur: 37, delay: -28, wide: true },
+  ];
+  byId("xmLayer").innerHTML = `
+    ${xmLights()}
+    <div class="xm-glow"></div>
+    <div class="xm-flakes">${flakes.map((f) => `<i class="xm-flake${f.wide ? " is-wide" : ""}" style="--x:${f.x};--s:${f.s}px;--dur:${f.dur}s;--delay:${f.delay}s">${XM_FLAKE}</i>`).join("")}</div>
+    ${xmTree()}
+    <svg class="xm-drifts" viewBox="0 0 1440 120" preserveAspectRatio="xMidYMax slice">
+      <path class="xm-drift-back" d="M0 120V70q120-34 260-12t280-18 300 14 300-24 300 20v70z"/>
+      <path class="xm-drift" d="M0 120V92q140-26 300-6t320-12 320 10 300-16 200 8v44z"/>
+      <path class="xm-sparkle" d="M180 98h2M420 90h2M700 100h2M980 92h2M1220 98h2"/>
+    </svg>`;
+  byId("xmPatch").innerHTML = `<span class="xm-gift is-big">${XM_GIFT("#c4162a", "#ffcf5a", 56, 44)}</span><span class="xm-gift">${XM_GIFT("#1f7a3e", "#e3262f", 42, 32)}</span><span class="xm-gift is-small">${XM_GIFT("#e8b23a", "#b3121c", 30, 24, 5)}</span>`;
+}
+/* The gifts burst open: snow crystals, baubles and stars fly up across the screen. */
+function xmGifts() {
+  const patch = byId("xmPatch");
+  patch.classList.remove("burst"); void patch.offsetWidth; patch.classList.add("burst");
+  droidReact(XM_GIFT_LINES[christmas.gifts++ % XM_GIFT_LINES.length]);
+  if (reducedMotion.matches || perf.lite) return;
+  const box = patch.getBoundingClientRect();
+  const shapes = [
+    (c) => `<svg viewBox="-20 -20 40 40" style="color:${c}">${XM_FLAKE.replace(/^<svg[^>]*>|<\/svg>$/g, "")}</svg>`,
+    (c) => `<svg viewBox="0 0 20 24"><rect x="7" y="0" width="6" height="5" rx="1" fill="#c9a24a"/><circle cx="10" cy="14" r="9" fill="${c}"/><circle cx="7" cy="11" r="2.4" fill="#fff" opacity=".5"/></svg>`,
+    (c) => `<svg viewBox="-12 -12 24 24"><path d="M0-11 3-3 11-3 4 2 7 10 0 5-7 10-4 2-11-3-3-3Z" fill="${c}"/></svg>`,
+  ];
+  const colors = ["#ffffff", "#e3262f", "#ffcf5a", "#4fdc63", "#5ab8ff"];
+  const burst = document.createElement("div");
+  burst.className = "xm-burst";
+  burst.setAttribute("aria-hidden", "true");
+  burst.innerHTML = Array.from({ length: 26 }, (_, i) => {
+    const angle = -Math.PI / 2 + (Math.random() - .3) * 1.9;
+    const reach = innerHeight * (.5 + Math.random() * .6);
+    const shape = shapes[i % shapes.length](colors[Math.floor(Math.random() * colors.length)]);
+    return `<i class="xm-burst-bit" style="--x0:${(box.left + box.width / 2).toFixed(0)}px;--y0:${(box.top + box.height * .3).toFixed(0)}px;--dx:${(Math.cos(angle) * reach * 1.4).toFixed(0)}px;--dy:${(Math.sin(angle) * reach).toFixed(0)}px;--w:${(14 + Math.random() * 22).toFixed(0)}px;--r:${((Math.random() - .5) * 720).toFixed(0)}deg;--t:${(1.4 + Math.random() * .9).toFixed(2)}s;--d:${(i * .035).toFixed(2)}s">${shape}</i>`;
+  }).join("");
+  document.body.appendChild(burst);
+  setTimeout(() => burst.remove(), 3000);
+}
+function setChristmas(on) {
+  christmas.on = on;
+  if (on) buildChristmas();
+  document.documentElement.classList.toggle("theme-christmas", on);
+  byId("xmLayer").hidden = !on;
+  byId("xmPatch").hidden = !on;
+  byId("xmToggle").setAttribute("aria-checked", String(on));
+  byId("xmToggleState").textContent = on ? "On" : "Off";
+  document.querySelector('meta[name="theme-color"]')?.setAttribute("content", on ? "#060a14" : "#070508");
+  for (const line of XM_QUIPS) { const at = DROID_QUIPS.indexOf(line); if (at >= 0) DROID_QUIPS.splice(at, 1); }
+  if (on) DROID_QUIPS.push(...XM_QUIPS);
+  swapArt();
+  swapSeasonText(on);
+  christmas.recolor?.();
+}
+function initChristmas() {
+  if (!christmasInSeason()) { document.documentElement.classList.remove("theme-christmas"); return; }
+  byId("xmToggle").hidden = false;
+  let pref = null;
+  try { pref = localStorage.getItem(XM_PREF); } catch {}
+  setChristmas(pref !== "off");
+  if (!christmas.on) return;
+  try {
+    if (sessionStorage.getItem("tso-xm-greeted")) return;
+    sessionStorage.setItem("tso-xm-greeted", "1");
+  } catch {}
+  setTimeout(() => { if (christmas.on && !riteBusy()) openXmasGreeting(); }, 900);
+}
+function toggleChristmas() {
+  setChristmas(!christmas.on);
+  try { localStorage.setItem(XM_PREF, christmas.on ? "on" : "off"); } catch {}
+  toast(christmas.on ? "Merry Christmas — the festive archive is back." : "Classic archive restored. Switch Christmas back on from the rail.");
+}
+/* The greeting card: Santa Azazel between two of his Dark Honor Guard. */
+let xmGreetReturn = null;
+function openXmasGreeting() {
+  const card = byId("xmasGreeting");
+  for (const img of card.querySelectorAll("img[data-art]")) img.src = art(img.dataset.art);
+  xmGreetReturn = document.activeElement;
+  card.hidden = false;
+  requestAnimationFrame(() => card.classList.add("open"));
+  byId("xmGreetClose").focus({ preventScroll: true });
+}
+function closeXmasGreeting() {
+  const card = byId("xmasGreeting");
+  if (card.hidden) return;
+  card.classList.remove("open");
+  setTimeout(() => { card.hidden = true; }, reducedMotion.matches ? 0 : 320);
+  if (xmGreetReturn && document.contains(xmGreetReturn)) xmGreetReturn.focus?.({ preventScroll: true });
+}
+
 /* ───────── Atmosphere ─────────
  * Embers rise from the bottom of the archive, sway, flicker, and scatter away from the
  * pointer; the crimson aura follows the cursor and the archive core tilts toward it. */
@@ -4013,9 +4186,10 @@ function createAtmosphere() {
   if (!context) return;
   const colors = ["255,72,64", "255,138,61", "227,38,47", "255,196,150", "157,140,255"];
   let width = 0, height = 0, embers = [], running = true, looping = false;
-  const pickColor = () => { const palette = halloween.on ? HW_EMBERS : colors; return palette[Math.random() < .08 ? 4 : Math.floor(Math.random() * 4)]; };
-  const spawn = (anywhere) => ({ x: Math.random() * width, y: anywhere ? Math.random() * height : height + 10, vx: 0, size: .6 + Math.random() * 1.8, speed: .25 + Math.random() * .7, sway: Math.random() * Math.PI * 2, swaySpeed: .004 + Math.random() * .014, alpha: .25 + Math.random() * .55, color: pickColor() });
+  const pickColor = () => { const palette = christmas.on ? XM_SNOW : halloween.on ? HW_EMBERS : colors; return palette[Math.random() < .08 ? 4 : Math.floor(Math.random() * 4)]; };
+  const spawn = (anywhere) => ({ x: Math.random() * width, y: anywhere ? Math.random() * height : christmas.on ? -10 : height + 10, vx: 0, size: .6 + Math.random() * 1.8, speed: .25 + Math.random() * .7, sway: Math.random() * Math.PI * 2, swaySpeed: .004 + Math.random() * .014, alpha: .25 + Math.random() * .55, color: pickColor() });
   halloween.recolor = () => { for (const ember of embers) ember.color = pickColor(); };
+  christmas.recolor = halloween.recolor;
   const resize = () => {
     const ratio = Math.min(devicePixelRatio || 1, 2);
     width = innerWidth; height = innerHeight;
@@ -4030,15 +4204,17 @@ function createAtmosphere() {
       const dx = ember.x - pointer.x, dy = ember.y - pointer.y, distance = Math.hypot(dx, dy);
       if (distance < 120 && distance > 0) ember.vx += (dx / distance) * (120 - distance) * .004;
       ember.vx *= .94;
-      ember.y -= ember.speed; ember.sway += ember.swaySpeed; ember.x += Math.sin(ember.sway) * .35 + ember.vx;
-      if (ember.y < -12 || ember.x < -20 || ember.x > width + 20) Object.assign(ember, spawn(false));
-      const fade = Math.min(1, ember.y / (height * .35)) * ember.alpha * (.6 + Math.sin(ember.sway * 4) * .4);
+      // At Christmas the embers turn to snow: they fall, drift wider and fade as they settle.
+      const snow = christmas.on;
+      ember.y += snow ? ember.speed * .9 : -ember.speed; ember.sway += ember.swaySpeed; ember.x += Math.sin(ember.sway) * (snow ? .6 : .35) + ember.vx;
+      if (ember.y < -12 || ember.y > height + 12 || ember.x < -20 || ember.x > width + 20) Object.assign(ember, spawn(false));
+      const fade = Math.min(1, snow ? (height - ember.y) / (height * .2) : ember.y / (height * .35)) * ember.alpha * (snow ? .85 + Math.sin(ember.sway * 4) * .15 : .6 + Math.sin(ember.sway * 4) * .4);
       const halo = context.createRadialGradient(ember.x, ember.y, 0, ember.x, ember.y, ember.size * 5);
       halo.addColorStop(0, `rgba(${ember.color},${(fade * .4).toFixed(3)})`); halo.addColorStop(1, `rgba(${ember.color},0)`);
       context.fillStyle = halo;
       context.beginPath(); context.arc(ember.x, ember.y, ember.size * 5, 0, Math.PI * 2); context.fill();
       context.fillStyle = `rgba(${ember.color},${fade.toFixed(3)})`;
-      context.beginPath(); context.arc(ember.x, ember.y, ember.size, 0, Math.PI * 2); context.fill();
+      context.beginPath(); context.arc(ember.x, ember.y, ember.size * (christmas.on ? 1.35 : 1), 0, Math.PI * 2); context.fill();
     }
     requestAnimationFrame(draw);
   };
@@ -4077,6 +4253,11 @@ byId("searchTriggerMobile").addEventListener("click", () => openSearch());
 byId("fxToggle").addEventListener("click", toggleFxMode);
 byId("hwToggle").addEventListener("click", toggleHalloween);
 byId("hwPatch").addEventListener("click", hwTrick);
+byId("xmToggle").addEventListener("click", toggleChristmas);
+byId("xmPatch").addEventListener("click", xmGifts);
+byId("xmGreetClose").addEventListener("click", closeXmasGreeting);
+byId("xmGreetClassic").addEventListener("click", () => { closeXmasGreeting(); if (christmas.on) toggleChristmas(); });
+byId("xmasGreeting").addEventListener("click", (event) => { if (event.target === event.currentTarget) closeXmasGreeting(); });
 byId("closeSearch").addEventListener("click", closeSearch);
 byId("globalSearch").addEventListener("input", (event) => renderSearch(event.target.value));
 byId("globalSearch").addEventListener("keydown", (event) => {
@@ -4087,12 +4268,13 @@ byId("globalSearch").addEventListener("keydown", (event) => {
 document.addEventListener("keydown", (event) => {
   const typing = /^(INPUT|TEXTAREA)$/.test(document.activeElement?.tagName || "");
   if ((event.key === "/" && !typing && !event.metaKey && !event.ctrlKey) || (event.key.toLowerCase() === "k" && (event.metaKey || event.ctrlKey))) { event.preventDefault(); openSearch(); }
-  if (event.key === "Escape") { closeLightbox(); closeSearch(); closeMenus(); }
+  if (event.key === "Escape") { closeXmasGreeting(); closeLightbox(); closeSearch(); closeMenus(); }
 });
 narrow.addEventListener("change", () => { closeMenus(); placeDroid(droidMotion.x, droidMotion.y); });
 window.addEventListener("popstate", () => route({ hash: location.hash }));
 applyChosenFxMode();
 initHalloween();
+initChristmas();
 createAtmosphere();
 initDroid();
 start();

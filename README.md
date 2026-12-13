@@ -114,6 +114,22 @@ great beam, then bursts outward, and the Dark Honor Guard ignite around him. Eve
 render the atmosphere slowly switch to a lighter mode automatically, and the footer switch
 (or `?fx=lite` / `?fx=full`) chooses either one by hand.
 
+### The Christmas theme (seasonal, on by default)
+
+Until `CHRISTMAS.until` (7 January 2027) the archive is dressed for Christmas. Everyone starts with it on;
+the **Christmas** switch in the rail (or the link on the greeting card) goes back to the classic archive,
+and that choice is remembered per visitor:
+- **Greeting.** Each visit opens with a card: Merry Christmas from the Powerbase and the Dark Honor Guard.
+- **Colours and effects.** A winter night behind the crimson, with pine-green and gold accents. The embers fall as snow and Force lightning crackles frost-blue.
+- **Background layer.** Strings of twinkling lights, a Sith Christmas tree crowned with the Order's hexagon, drifting snow crystals and snowdrifts.
+- **The rites.** Every summoned Sith wears a Santa hat, and Darth Azazel comes as Santa (hat, beard, fur collar and belt), in his own rite, the Kamehameha and on the throne behind the Shield. The art is in the `*-xmas.webp` copies; a few rite lines change too (`data-xmas` in `index.html`).
+- **The droid.** It wears a Santa hat.
+- **The gifts.** Pressing the gifts at the foot of the stage bursts them open.
+
+Lite mode and reduced motion hold the scene still. The `<head>` script in `index.html` carries the same end
+date so the theme applies before the first paint. Keep both dates in step, or set
+`CHRISTMAS.enabled = false` to retire the theme early.
+
 ### The Halloween hunt (switched off)
 
 The hunt has ended and `HUNT.on` is `false`. When it is `true` in `src/client/app.js`, the Regent answers to `sentinel`, the Voice to

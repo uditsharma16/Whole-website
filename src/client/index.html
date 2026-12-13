@@ -24,6 +24,11 @@
       var halloween = false;
       try { halloween = localStorage.getItem("tso-halloween") === "on" && Date.now() < new Date("2026-11-02T00:00:00").getTime(); } catch (e) {}
       if (halloween) document.documentElement.classList.add("theme-halloween");
+      /* The Christmas theme: on by default until the date in CHRISTMAS.until (app.js),
+         off only for a visitor who switched back to the classic archive. */
+      var christmas = false;
+      try { christmas = localStorage.getItem("tso-christmas") !== "off" && Date.now() < new Date("2027-01-07T00:00:00").getTime(); } catch (e) {}
+      if (christmas) document.documentElement.classList.add("theme-christmas");
     })();
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -45,6 +50,7 @@
     <div class="scene-grain"></div>
   </div>
   <div class="hw-layer" id="hwLayer" aria-hidden="true" hidden></div>
+  <div class="xm-layer" id="xmLayer" aria-hidden="true" hidden></div>
 
   <!-- Narrow screens only: the rail folds into a drawer behind this bar. -->
   <header class="topbar" id="siteHeader">
@@ -71,6 +77,9 @@
       </button>
       <button type="button" class="fx-toggle hw-toggle" id="hwToggle" role="switch" aria-checked="false" aria-label="Halloween theme" title="Halloween theme" hidden>
         <span>Halloween</span><span class="fx-toggle-track" aria-hidden="true"><i></i></span><span id="hwToggleState">Off</span>
+      </button>
+      <button type="button" class="fx-toggle xm-toggle" id="xmToggle" role="switch" aria-checked="false" aria-label="Christmas theme" title="Christmas theme: switch off for the classic archive" hidden>
+        <span>Christmas</span><span class="fx-toggle-track" aria-hidden="true"><i></i></span><span id="xmToggleState">Off</span>
       </button>
       <a class="rail-source" id="footerSource" href="https://sites.google.com/view/tso-central-archives/home" target="_blank" rel="noopener">Open the Google Site ↗</a>
     </div>
@@ -135,7 +144,7 @@
   </div>
   <div class="guard-rite" id="guardRite" role="dialog" aria-modal="true" aria-label="The Dark Honor Guard, the Emperor's Shield" hidden>
     <div class="vt-stage dg-stage" id="guardStage" aria-hidden="true"></div>
-    <div class="guard-words"><p class="guard-vow"><span>Loyal.</span> <span>Disciplined.</span> <span>Unbroken.</span></p><p class="guard-pass">None shall pass.</p><p class="guard-glory">Glory to the Emperor!</p></div>
+    <div class="guard-words"><p class="guard-vow"><span>Loyal.</span> <span>Disciplined.</span> <span>Unbroken.</span></p><p class="guard-pass">None shall pass.</p><p class="guard-glory" data-xmas="Glory to the Emperor! Merry Christmas!">Glory to the Emperor!</p></div>
     <div class="voice-title guard-title"><h2>Dark Honor Guard</h2><p>The Emperor's Shield</p><p class="code-skip">Press any key or tap to rise</p></div>
   </div>
   <div class="voice-rite" id="voiceRite" role="dialog" aria-modal="true" aria-label="Darth Soteris, the Emperor's Voice" hidden>
@@ -180,13 +189,13 @@
         <span class="rite-eye" style="left:53.4%;top:23.8%" aria-hidden="true"></span>
       </figure>
     </div>
-    <div class="rite-title"><p>All kneel before</p><h2>Darth Azazel</h2><p class="rite-sub">The Sith Emperor</p></div>
+    <div class="rite-title"><p data-xmas="Ho ho ho. All kneel before">All kneel before</p><h2>Darth Azazel</h2><p class="rite-sub" data-xmas="The Sith Emperor · Santa of the Dark Side">The Sith Emperor</p></div>
     <p class="code-skip">Press any key or tap to rise</p>
   </div>
   <div class="aegis-rite" id="aegisRite" role="dialog" aria-modal="true" aria-label="Darth Rex'Aegis, the Shield of the Emperor" hidden>
     <div class="vt-stage ae-stage" id="aegisStage" aria-hidden="true"></div>
     <p class="ae-alarm" aria-hidden="true"><i></i>The throne is under attack</p>
-    <div class="ae-words" aria-hidden="true"><p class="ae-vow">None shall touch the Emperor.</p><p class="ae-holds">The Shield holds.</p></div>
+    <div class="ae-words" aria-hidden="true"><p class="ae-vow">None shall touch the Emperor.</p><p class="ae-holds" data-xmas="The Shield holds. Christmas is saved.">The Shield holds.</p></div>
     <div class="ae-title"><h2>Darth Rex'Aegis</h2><p class="ae-sub">Shield of the Emperor</p><p class="code-skip">Press any key or tap to rise</p></div>
   </div>
   <div class="kame-rite" id="kameRite" role="dialog" aria-modal="true" aria-label="Darth Azazel's Kamehameha" hidden>
@@ -199,7 +208,7 @@
     <div class="kame-words" id="kameWords" aria-hidden="true"></div>
     <div class="kame-beam" aria-hidden="true"></div>
     <div class="kame-flash" aria-hidden="true"></div>
-    <div class="kame-title"><p>The Sith Emperor unleashes</p><h2>Kamehameha</h2><p class="kame-sub">Darth Azazel · power level over nine thousand</p></div>
+    <div class="kame-title"><p>The Sith Emperor unleashes</p><h2>Kamehameha</h2><p class="kame-sub" data-xmas="Santa Azazel · power level over nine thousand · ho ho ho">Darth Azazel · power level over nine thousand</p></div>
     <p class="code-skip">Press any key or tap to return</p>
   </div>
   <div class="blast-doors" id="blastDoors" aria-hidden="true">
@@ -212,6 +221,7 @@
     <span class="droid-float" aria-hidden="true">
       <span class="droid-glow"></span>
       <svg class="droid-hat" viewBox="0 0 100 84" aria-hidden="true"><ellipse cx="50" cy="72" rx="47" ry="9" fill="#1a3322" stroke="#5fd35a" stroke-width="1.6"/><path d="M24 70C33 50 37 33 45 16C49 7 58 2 67 6 60 9 56 15 56 23 56 40 66 55 76 70Z" fill="#20402a" stroke="#5fd35a" stroke-width="1.4" stroke-linejoin="round"/><path d="M28 60C42 64 58 64 72 60L76 70C59 74 41 74 24 70Z" fill="#ff8c1a"/><rect x="44" y="61" width="12" height="9" rx="1" fill="none" stroke="#2a1608" stroke-width="2.2"/><circle cx="67" cy="6" r="2.6" fill="#b6ff6a"/></svg>
+      <svg class="droid-santa" viewBox="0 0 100 80" aria-hidden="true"><defs><linearGradient id="droidSantaRed" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff4a52"/><stop offset=".6" stop-color="#c4121e"/><stop offset="1" stop-color="#7a0a12"/></linearGradient></defs><path d="M18 64C20 38 34 16 56 12c16-3 28 6 34 22-8-6-16-6-22-2 2 10 4 20 4 32Z" fill="url(#droidSantaRed)"/><path d="M90 34c-3 2-6 5-7 9" stroke="#7a0a12" stroke-width="1.2" fill="none"/><rect x="10" y="58" width="74" height="16" rx="8" fill="#f4f6fa"/><path d="M16 61q4-3 8 0 4-3 8 0 4-3 8 0 4-3 8 0 4-3 8 0 4-3 8 0 4-3 8 0 4-3 8 0" stroke="#d6dbe4" stroke-width="1.4" fill="none"/><circle cx="88" cy="38" r="8" fill="#f8fafc"/><circle cx="85.5" cy="35.5" r="2.6" fill="#fff"/></svg>
       <svg class="droid-body" viewBox="0 0 120 140" width="120" height="140">
         <defs>
           <radialGradient id="droidShell" cx="38%" cy="32%" r="70%"><stop offset="0" stop-color="#4a3a3e"/><stop offset=".45" stop-color="#1b1215"/><stop offset="1" stop-color="#050304"/></radialGradient>
@@ -232,6 +242,25 @@
     </span>
     <span class="droid-bubble" id="droidBubble" aria-live="polite"></span>
   </button>
+  <button type="button" class="xm-patch" id="xmPatch" aria-label="A pile of Christmas gifts. Open one?" title="Open a gift" hidden></button>
+  <div class="xm-greeting" id="xmasGreeting" role="dialog" aria-modal="true" aria-labelledby="xmGreetTitle" hidden>
+    <div class="xm-card">
+      <div class="xm-card-lights" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="xm-card-figures" aria-hidden="true">
+        <img class="xm-card-guard" data-art="dhg-idle" alt="" width="1120" height="1040" />
+        <img class="xm-card-emperor" data-art="emperor" alt="" width="339" height="429" />
+        <img class="xm-card-guard is-right" data-art="dhg-idle" alt="" width="1120" height="1040" />
+      </div>
+      <p class="xm-card-kicker">Season's greetings, Sith</p>
+      <h2 id="xmGreetTitle">Merry Christmas</h2>
+      <p class="xm-card-from">from the <strong>Powerbase</strong> and the <strong>Dark Honor Guard</strong></p>
+      <p class="xm-card-line">May your trials be swift, your holocrons full and your lightsaber never cold.</p>
+      <div class="xm-card-actions">
+        <button type="button" class="btn xm-card-go" id="xmGreetClose">Glory to the Emperor</button>
+        <button type="button" class="xm-card-classic" id="xmGreetClassic">Prefer the classic archive? Switch it off</button>
+      </div>
+    </div>
+  </div>
   <button type="button" class="hw-patch" id="hwPatch" aria-label="A patch of jack-o'-lanterns. Trick or treat?" title="Trick or treat?" hidden></button>
 
   <svg class="svg-defs" width="0" height="0" aria-hidden="true" focusable="false">
